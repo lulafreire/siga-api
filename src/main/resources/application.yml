@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: siga-api
+
+  datasource:
+    url: jdbc:sqlite:./data/siga.db
+    driver-class-name: org.sqlite.JDBC
+
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  sql:
+    init:
+      mode: never
+
+server:
+  port: 8080
+
+siga:
+  database:
+    path: ./data/siga.db
+  backup:
+    enabled: true
+    directory: ./data/backups
+    max-local-backups: 10
+  jwt:
+    secret: ${SIGA_JWT_SECRET:change-me-in-production-use-at-least-32-characters-long}
+    expiration-ms: 86400000
+  admin:
+    email: ${SIGA_ADMIN_EMAIL:admin@siga.local}
+    password: ${SIGA_ADMIN_PASSWORD:admin123}
+    nome: Administrador
+
+logging:
+  level:
+    br.com.siga: INFO
+    org.springframework.security: WARN
